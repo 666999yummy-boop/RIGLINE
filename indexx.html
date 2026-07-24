@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIGLINE — сборки RTX 20–50</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0B16;
+  --bg-raise:#150F24;
+  --panel:#1A1330;
+  --panel-hi:#221A3D;
+  --line:#332856;
+  --text:#EDEAF6;
+  --muted:#9C93B8;
+  --accent:#8B5CF6;
+  --accent-2:#C026D3;
+  --accent-deep:#3A2166;
+  --accent-soft:rgba(139,92,246,0.15);
+  --teal:#3FBAC7;
+  --green:#4CC97F;
+  --btn-text:#F1ECFB;
+  --border-radius:8px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.1);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.15);
+  --shadow-lg:0 8px 32px rgba(139,92,246,0.25);
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+body.theme-light{
+  --bg:#F3F0FB;
+  --bg-raise:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel-hi:#F1ECFB;
+  --line:#DCD3F2;
+  --text:#221A38;
+  --muted:#6C6289;
+  --accent:#7C3AED;
+  --accent-2:#A21CAF;
+  --accent-deep:#EDE4FC;
+  --accent-soft:rgba(124,58,237,0.10);
+  --btn-text:#F5F0FF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .3s ease, color .3s ease;
+  font-size:clamp(14px,1.5vw,16px);
+  line-height:1.6;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:0.07;
+  pointer-events:none;
+  z-index:0;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+.display{font-family:'Unbounded',sans-serif;}
+[dir="rtl"] .eyebrow::before{margin-left:12px;}
+
+/* ---------- topbar ---------- */
+header.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:clamp(12px,2vw,16px); flex-wrap:wrap;
+  padding:clamp(14px,3vw,18px) clamp(16px,4vw,64px);
+  background:rgba(13,11,22,0.92);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  transition:background var(--transition), box-shadow var(--transition);
+}
+header.topbar:hover{box-shadow:var(--shadow-md);}
+body.theme-light header.topbar{background:rgba(255,255,255,0.92);}
+.logo{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:0.5px;
+  color:var(--text);
+  cursor:pointer;
+  display:flex; align-items:center; gap:10px;
+}
+.logo .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent);}
+.topbar-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+
+.icon-btn{
+  width:clamp(36px,8vw,40px);height:clamp(36px,8vw,40px);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  cursor:pointer;
+  color:var(--text);
+  transition:all var(--transition);
+  touch-action:manipulation;
+}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.icon-btn:active{transform:translateY(0);}
+
+.lang-select{
+  appearance:none;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(11px,2.5vw,12.5px);
+  padding:clamp(8px,2vw,10px) clamp(28px,6vw,32px) clamp(8px,2vw,10px) clamp(12px,3vw,14px);
+  border-radius:var(--border-radius);
+  cursor:pointer;
+  background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+  background-size:5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+  transition:all var(--transition);
+  touch-action:manipulation;
+}
+.lang-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.lang-select:hover{border-color:var(--accent);}
+
+.navlink{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(11px,2.5vw,13px);
+  color:var(--btn-text);
+  text-decoration:none;
+  background:linear-gradient(135deg, var(--accent-deep), var(--accent));
+  border:1px solid var(--accent);
+  padding:clamp(8px,2vw,10px) clamp(14px,3.5vw,20px);
+  border-radius:var(--border-radius);
+  cursor:pointer;
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+body.theme-light .navlink{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff;}
+.navlink:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.navlink:active{transform:translateY(0);}
+
+/* ---------- generic section wrap ---------- */
+.section{
+  position:relative; z-index:1;
+  padding:0 clamp(20px,5vw,64px);
+  max-width:1280px;
+  margin:0 auto;
+}
+.hidden{display:none !important;}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:clamp(40px,8vw,80px) 0 clamp(30px,6vw,60px);
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:clamp(24px,5vw,48px);
+  align-items:center;
+}
+@media(max-width:860px){.hero{grid-template-columns:1fr;}}
+@media(max-width:480px){.hero{padding:clamp(24px,6vw,40px) 0;}}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2.2vw,13px);
+  color:var(--accent);
+  letter-spacing:clamp(1.5px,0.3vw,3px);
+  text-transform:uppercase;
+  display:flex; align-items:center; gap:clamp(8px,2vw,12px);
+  margin-bottom:clamp(16px,3vw,24px);
+}
+.eyebrow::before{content:"";width:clamp(24px,5vw,32px);height:1px;background:var(--accent);}
+h1.hero-title{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;
+  font-size:clamp(28px,5.5vw,58px);
+  line-height:1.15;
+  letter-spacing:clamp(-1.2px,-0.15vw,-0.5px);
+  margin-bottom:clamp(16px,3vw,22px);
+  animation:fadeInUp 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+h1.hero-title span{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  display:inline-block;
+}
+.hero-sub{
+  margin-top:clamp(14px,3vw,22px);
+  max-width:clamp(300px,90vw,580px);
+  color:var(--muted);
+  font-size:clamp(14px,2vw,16px);
+  line-height:1.7;
+  animation:fadeInUp 0.9s cubic-bezier(0.4,0,0.2,1) 0.1s backwards;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero-visual{
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeInUp 1s cubic-bezier(0.4,0,0.2,1) 0.2s backwards;
+}
+.hero-visual svg{
+  width:100%;max-width:clamp(280px,80vw,440px);height:auto;
+  filter:drop-shadow(0 20px 50px rgba(139,92,246,0.35));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0px);}
+  50%{transform:translateY(-15px);}
+}
+
+/* spec-strip signature divider */
+.spec-strip{
+  display:flex; align-items:center; gap:2px;
+  margin:clamp(16px,3vw,20px) 0 clamp(32px,6vw,44px);
+  height:clamp(24px,5vw,32px);
+  transition:all var(--transition);
+  padding:clamp(8px,2vw,12px);
+  border-radius:var(--border-radius);
+  user-select:none;
+  touch-action:manipulation;
+}
+.spec-strip:hover{
+  background:var(--panel);
+  transform:translateX(8px);
+}
+.spec-strip:active{transform:translateX(4px);}
+.spec-strip .tick{
+  width:clamp(2px,0.5vw,3px);
+  height:100%;
+  background:var(--line);
+  transition:all var(--transition);
+}
+.spec-strip:hover .tick{background:var(--accent);}
+.spec-strip .tick.hi{background:var(--accent);height:100%;}
+.spec-strip:hover .tick.hi{background:var(--accent-2);transform:scaleY(1.2);}
+.spec-strip .tick.mid{height:60%;align-self:flex-end;}
+.spec-strip .lbl{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  color:var(--muted);
+  letter-spacing:clamp(1px,0.3vw,2px);
+  margin-left:clamp(10px,2vw,14px);
+  white-space:nowrap;
+  transition:color var(--transition);
+  font-weight:600;
+  text-transform:uppercase;
+}
+.spec-strip:hover .lbl{color:var(--accent);}
+
+/* ---------- series grid (home) ---------- */
+.series-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:clamp(14px,2.5vw,20px);
+  padding-bottom:clamp(50px,8vw,80px);
+  animation:fadeIn 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+@media(max-width:900px){.series-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}}
+@media(max-width:520px){.series-grid{grid-template-columns:1fr;gap:clamp(12px,3vw,16px);}}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.series-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  padding:clamp(20px,4vw,28px) clamp(16px,3vw,24px) clamp(18px,3.5vw,24px);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:all var(--transition);
+  text-align:left;
+  color:inherit;
+  font:inherit;
+  display:flex; flex-direction:column; gap:clamp(12px,2.5vw,16px);
+  box-shadow:var(--shadow-sm);
+  touch-action:manipulation;
+}
+.series-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,var(--accent-soft),transparent);
+  opacity:0;transition:opacity var(--transition);z-index:0;
+}
+.series-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:var(--shadow-lg);
+}
+.series-card:hover::before{opacity:1;}
+.series-card:active{transform:translateY(-2px) scale(1);}
+.series-card > *{position:relative;z-index:1;}
+.series-card .gpu-art{width:100%;height:clamp(60px,12vw,80px);margin-bottom:clamp(8px,1.5vw,12px);}
+.series-num{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;
+  font-size:clamp(24px,5vw,32px);
+  line-height:1.2;
+}
+.series-num small{font-size:clamp(12px,2.5vw,14px);color:var(--muted);font-weight:400;}
+.series-desc{
+  font-size:clamp(12px,2.2vw,13.5px);
+  color:var(--muted);
+  line-height:1.6;
+  min-height:clamp(32px,6vw,44px);
+}
+.series-cta{
+  margin-top:auto;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  letter-spacing:clamp(0.5px,0.15vw,1px);
+  color:var(--accent);
+  display:flex;align-items:center;gap:clamp(6px,1.5vw,8px);
+  font-weight:600;
+  text-transform:uppercase;
+}
+.series-cta .arrow{
+  transition:transform var(--transition);
+  display:inline-block;
+  font-size:clamp(12px,2.5vw,14px);
+}
+[dir="rtl"] .series-cta .arrow{transform:scaleX(-1);}
+.series-card:hover .series-cta .arrow{transform:translateX(6px);}
+[dir="rtl"] .series-card:hover .series-cta .arrow{transform:scaleX(-1) translateX(6px);}
+
+/* ---------- custom build section ---------- */
+.custom-block{
+  background:var(--bg-raise);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  padding:clamp(20px,5vw,48px);
+  margin-bottom:clamp(60px,10vw,100px);
+  position:relative;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--transition);
+}
+.custom-block:hover{box-shadow:var(--shadow-md);}
+.custom-block h2{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(18px,3.5vw,28px);
+  margin-bottom:clamp(8px,1.5vw,12px);
+  line-height:1.3;
+}
+.custom-block p.hint{
+  color:var(--muted);
+  font-size:clamp(13px,2.2vw,14px);
+  margin-bottom:clamp(18px,3vw,24px);
+  max-width:clamp(300px,90vw,580px);
+  line-height:1.6;
+}
+textarea.customReq{
+  width:100%;
+  min-height:clamp(100px,20vw,140px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(12px,2.2vw,14px);
+  padding:clamp(12px,2.5vw,18px);
+  border-radius:var(--border-radius);
+  resize:vertical;
+  outline:none;
+  transition:all var(--transition);
+  touch-action:manipulation;
+}
+textarea.customReq:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+textarea.customReq:hover{border-color:var(--accent);}
+.btn-primary{
+  margin-top:clamp(14px,2.5vw,20px);
+  background:linear-gradient(135deg, var(--accent-deep), var(--accent) 70%, var(--accent-2));
+  color:var(--btn-text);
+  border:1px solid var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:clamp(11px,2.2vw,13px);
+  letter-spacing:clamp(0.5px,0.15vw,1px);
+  padding:clamp(12px,2.5vw,16px) clamp(20px,4vw,32px);
+  border-radius:var(--border-radius);
+  cursor:pointer;
+  text-transform:uppercase;
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+  touch-action:manipulation;
+  display:inline-block;
+  white-space:nowrap;
+}
+body.theme-light .btn-primary{color:#fff;}
+.btn-primary:hover{
+  filter:brightness(1.18);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-md);
+}
+.btn-primary:active{transform:translateY(0);}
+
+/* ---------- series detail pages ---------- */
+.page-series{padding:clamp(30px,6vw,50px) 0 clamp(16px,3vw,24px);}
+.back-btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(11px,2.2vw,13px);
+  color:var(--muted);
+  background:none;border:none;cursor:pointer;
+  display:flex;align-items:center;gap:clamp(6px,1.5vw,8px);
+  margin-bottom:clamp(20px,4vw,36px);
+  padding:clamp(6px,1.5vw,8px) 0;
+  transition:all var(--transition);
+  touch-action:manipulation;
+}
+.back-btn:hover{color:var(--accent);transform:translateX(-4px);}
+.series-header{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:clamp(16px,3vw,24px);
+}
+.series-header-left{display:flex; align-items:center; gap:clamp(14px,3vw,24px);flex-wrap:wrap;}
+.series-header h2{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;
+  font-size:clamp(24px,5vw,44px);
+  line-height:1.2;
+}
+.series-header svg{width:clamp(48px,10vw,72px);height:clamp(48px,10vw,72px);flex-shrink:0;}
+.series-header .badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  color:var(--teal);
+  border:1px solid var(--teal);
+  padding:clamp(5px,1vw,7px) clamp(12px,2.5vw,16px);
+  border-radius:20px;
+  background:rgba(63,186,199,0.08);
+  white-space:nowrap;
+}
+.build-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap:clamp(16px,3vw,22px);
+  margin:clamp(28px,5vw,44px) 0 clamp(48px,8vw,72px);
+}
+@media(max-width:960px){.build-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.build-grid{gap:clamp(14px,3vw,18px);}}
+.build-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  padding:clamp(18px,4vw,28px);
+  display:flex; flex-direction:column;
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+}
+.build-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,var(--accent-soft),transparent);
+  opacity:0;transition:opacity var(--transition);z-index:0;
+}
+.build-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+}
+.build-card:hover::before{opacity:1;}
+.build-card > *{position:relative;z-index:1;}
+.build-card .gpu-art-sm{width:100%;height:clamp(50px,10vw,60px);margin-bottom:clamp(10px,2vw,16px);}
+.tier{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(9px,1.8vw,11px);
+  letter-spacing:clamp(1px,0.2vw,2px);
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:clamp(6px,1.2vw,10px);
+  font-weight:600;
+}
+.build-name{
+  font-family:'Unbounded',sans-serif;
+  font-weight:600;
+  font-size:clamp(16px,3.5vw,20px);
+  margin-bottom:clamp(14px,2.5vw,20px);
+  line-height:1.3;
+}
+.spec-row{
+  display:flex; justify-content:space-between;
+  font-size:clamp(12px,2.2vw,13.5px);
+  padding:clamp(8px,1.5vw,12px) 0;
+  border-top:1px solid var(--line);
+  color:var(--text);
+  gap:clamp(8px,2vw,12px);
+}
+.spec-row span.k{color:var(--muted);flex-shrink:0;}
+.spec-row span.v{font-family:'JetBrains Mono',monospace;text-align:right;word-break:break-word;}
+.price-row{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:clamp(16px,3vw,24px);
+  padding-top:clamp(14px,2.5vw,20px);
+  border-top:1px solid var(--line);
+  flex-wrap:wrap; gap:clamp(8px,2vw,12px);
+}
+.price{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:clamp(18px,3.5vw,22px);
+  color:var(--text);
+  line-height:1;
+}
+.price small{font-size:clamp(11px,2vw,12px);color:var(--muted);font-weight:400;}
+.order-btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  color:var(--btn-text);
+  background:linear-gradient(135deg, var(--accent-deep), var(--accent));
+  border:1px solid var(--accent);
+  padding:clamp(8px,1.5vw,10px) clamp(14px,2.5vw,18px);
+  border-radius:var(--border-radius);
+  cursor:pointer;
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+body.theme-light .order-btn{color:#fff;}
+.order-btn:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.order-btn:active{transform:translateY(0);}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid var(--line);
+  padding:clamp(20px,4vw,32px) clamp(16px,4vw,64px) clamp(30px,5vw,50px);
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:clamp(12px,2vw,16px);
+  line-height:1.6;
+}
+@media(max-width:640px){footer{flex-direction:column;text-align:center;}}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed; inset:0;
+  background:rgba(6,4,12,0.82);
+  backdrop-filter:blur(8px) saturate(150%);
+  -webkit-backdrop-filter:blur(8px) saturate(150%);
+  z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(16px,4vw,24px);
+  animation:fadeIn 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.modal{
+  background:var(--bg-raise);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  max-width:clamp(320px,90vw,680px); width:100%;
+  padding:clamp(20px,5vw,40px);
+  position:relative;
+  box-shadow:var(--shadow-lg);
+  animation:slideUp 0.4s cubic-bezier(0.4,0,0.2,1);
+  max-height:90vh;
+  overflow-y:auto;
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(40px) scale(0.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.modal-close{
+  position:absolute; top:clamp(12px,2.5vw,18px); right:clamp(14px,3vw,20px);
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  font-size:clamp(18px,4vw,24px); cursor:pointer; line-height:1;
+  width:clamp(28px,6vw,36px);height:clamp(28px,6vw,36px);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:6px;
+  transition:all var(--transition);
+}
+[dir="rtl"] .modal-close{right:auto;left:clamp(14px,3vw,20px);}
+.modal-close:hover{color:var(--text);border-color:var(--accent);transform:rotate(90deg);}
+.modal h3{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(18px,4vw,23px);
+  margin-bottom:clamp(8px,1.5vw,12px);
+  line-height:1.3;
+  padding-right:clamp(32px,8vw,48px);
+}
+.modal p.sub{
+  color:var(--muted);
+  font-size:clamp(12px,2.5vw,14px);
+  margin-bottom:clamp(20px,4vw,30px);
+  line-height:1.6;
+}
+.contact-blocks{
+  display:flex; gap:clamp(12px,2.5vw,16px);
+}
+@media(max-width:640px){.contact-blocks{flex-direction:column;}}
+.contact-card{
+  flex:1;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--border-radius);
+  padding:clamp(16px,3.5vw,24px);
+  display:flex; flex-direction:column; gap:clamp(12px,2.5vw,18px);
+  min-height:clamp(160px,30vw,190px);
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.contact-icon{
+  width:clamp(32px,7vw,40px); height:clamp(32px,7vw,40px);
+  display:flex; align-items:center; justify-content:center;
+  border-radius:var(--border-radius);
+  align-self:flex-start;
+  transition:transform var(--transition);
+}
+.contact-card:hover .contact-icon{transform:scale(1.1);}
+.contact-icon.tg{background:rgba(63,186,199,0.18);}
+.contact-icon.wa{background:rgba(76,201,127,0.18);}
+[dir="rtl"] .contact-icon{align-self:flex-end;}
+.contact-name{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(14px,3vw,16px);
+  font-weight:600;
+  line-height:1.3;
+}
+.contact-desc{
+  font-size:clamp(11px,2.2vw,13px);
+  color:var(--muted);
+  line-height:1.6;
+  flex:1;
+}
+.contact-go{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(10px,2vw,12px);
+  letter-spacing:clamp(0.5px,0.15vw,1px);
+  text-transform:uppercase;
+  text-decoration:none;
+  text-align:center;
+  padding:clamp(10px,2vw,13px);
+  border-radius:var(--border-radius);
+  font-weight:700;
+  border:1px solid;
+  transition:all var(--transition);
+  box-shadow:var(--shadow-sm);
+}
+.contact-go.tg{background:#122F38; color:#BFEFF4; border-color:var(--teal);}
+.contact-go.wa{background:#0F2A1B; color:#BEEFD1; border-color:var(--green);}
+.contact-go:hover{filter:brightness(1.3);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.contact-go:active{transform:translateY(0);}
+
+/* ---------- agreement gate ---------- */
+#agreementOverlay{
+  z-index:200;
+  backdrop-filter:blur(12px) saturate(180%);
+  -webkit-backdrop-filter:blur(12px) saturate(180%);
+  background:rgba(6,4,12,0.92);
+}
+.agreement-modal{
+  max-width:clamp(340px,94vw,640px);
+  border:1.5px solid var(--accent);
+  box-shadow:0 20px 60px rgba(139,92,246,0.4), 0 0 0 1px rgba(139,92,246,0.2);
+}
+.agreement-modal h3{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-size:clamp(20px,4.5vw,26px);
+  margin-bottom:clamp(12px,2vw,16px);
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,2vw,12px);
+}
+.agreement-modal h3::before{
+  content:"⚠️";
+  font-size:clamp(22px,5vw,28px);
+}
+.agreement-text{
+  color:var(--text);
+  font-size:clamp(13px,2.6vw,15px);
+  line-height:1.8;
+  margin:clamp(16px,3.5vw,24px) 0 clamp(20px,4vw,30px);
+  background:var(--panel);
+  padding:clamp(16px,3vw,24px);
+  border-radius:var(--border-radius);
+  border-left:3px solid var(--accent);
+}
+.agreement-text p{
+  margin-bottom:clamp(12px,2.5vw,16px);
+  position:relative;
+  padding-left:clamp(20px,4vw,28px);
+}
+.agreement-text p::before{
+  content:"•";
+  position:absolute;
+  left:0;
+  color:var(--accent);
+  font-weight:bold;
+  font-size:clamp(16px,3vw,20px);
+}
+.agreement-text p:last-child{margin-bottom:0;}
+.agreement-text strong{color:var(--accent);font-weight:600;}
+.agreement-check{
+  display:flex; align-items:flex-start; gap:clamp(12px,2.5vw,16px);
+  margin-bottom:clamp(20px,4vw,30px);
+  font-size:clamp(13px,2.6vw,15px);
+  color:var(--text);
+  cursor:pointer;
+  padding:clamp(14px,2.5vw,18px);
+  border-radius:var(--border-radius);
+  background:var(--panel);
+  border:1px solid var(--line);
+  transition:all var(--transition);
+  touch-action:manipulation;
+}
+.agreement-check:hover{
+  background:var(--panel-hi);
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-sm);
+}
+.agreement-check input{
+  margin-top:clamp(3px,0.6vw,4px);
+  width:clamp(18px,4vw,22px);
+  height:clamp(18px,4vw,22px);
+  accent-color:var(--accent);
+  cursor:pointer;
+  flex-shrink:0;
+  transition:transform var(--transition);
+}
+.agreement-check input:checked{transform:scale(1.15);filter:drop-shadow(0 0 4px var(--accent));}
+.agreement-check span{font-weight:500;}
+#agreeBtn[disabled]{
+  opacity:0.4;
+  cursor:not-allowed;
+  filter:grayscale(0.8);
+  pointer-events:none;
+}
+#agreeBtn[disabled]:hover{filter:grayscale(0.8); transform:none;box-shadow:var(--shadow-sm);}
+</style>
+</head>
+<body>
+
+<div class="overlay hidden" id="agreementOverlay">
+  <div class="modal agreement-modal">
+    <h3 data-i18n="agreement_title">Пользовательское соглашение</h3>
+    <div class="agreement-text" id="agreementBody" data-i18n-html="agreement_body">
+      <p>Компьютеры, представленные на сайте, собираются из бывших в употреблении (б/у) комплектующих.</p>
+      <p>Гарантия на готовые сборки не предоставляется.</p>
+      <p>Перед продажей каждый компонент проходит тщательную диагностику, чистку и обслуживание — это позволяет обеспечить максимально возможный срок службы сборки.</p>
+      <p>Продолжая пользоваться сайтом, вы подтверждаете, что ознакомились с этими условиями и согласны с ними.</p>
+    </div>
+    <label class="agreement-check" for="agreeCheckbox">
+      <input type="checkbox" id="agreeCheckbox" onchange="onAgreeToggle()">
+      <span data-i18n="agreement_checkbox">Я прочитал(а) и согласен(на) с условиями</span>
+    </label>
+    <button class="btn-primary" id="agreeBtn" data-i18n="agreement_btn" onclick="acceptAgreement()" disabled>Продолжить</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="logo" onclick="goHome()"><span class="dot"></span>RIGLINE</div>
+  <div class="topbar-right">
+    <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+      <option value="ru">RU · Русский</option>
+      <option value="en">EN · English</option>
+      <option value="es">ES · Español</option>
+      <option value="zh">ZH · 中文</option>
+      <option value="ar">AR · العربية</option>
+      <option value="pt">PT · Português</option>
+      <option value="de">DE · Deutsch</option>
+      <option value="fr">FR · Français</option>
+    </select>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Тема">
+      <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
+      </svg>
+    </button>
+    <button class="navlink" data-i18n="nav_custom" onclick="openCustomModal()">Своя сборка</button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home" class="section">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">GEFORCE RTX · 20 — 50 СЕРИЯ</div>
+      <h1 class="hero-title">
+        <span id="heroPre" data-i18n="hero_title_pre">Сборки на </span><span id="heroHi" data-i18n="hero_title_hi">любой</span><span id="heroPost" data-i18n="hero_title_post"> серии видеокарт</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">От RTX 2060 до RTX 5090. Выберите поколение — покажем три готовые конфигурации, или опишите свою задачу, и мы соберём ПК под неё.</p>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2A1E4D"/>
+            <stop offset="100%" stop-color="#1A1330"/>
+          </linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#C026D3"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="70" width="360" height="140" rx="14" fill="url(#bodyGrad)" stroke="#8B5CF6" stroke-width="1.5"/>
+        <circle cx="120" cy="140" r="46" fill="none" stroke="url(#glow)" stroke-width="3"/>
+        <circle cx="120" cy="140" r="46" fill="none" stroke="#3A2166" stroke-width="10" stroke-dasharray="4 6" opacity="0.6"/>
+        <circle cx="120" cy="140" r="10" fill="url(#glow)"/>
+        <circle cx="255" cy="140" r="46" fill="none" stroke="url(#glow)" stroke-width="3"/>
+        <circle cx="255" cy="140" r="46" fill="none" stroke="#3A2166" stroke-width="10" stroke-dasharray="4 6" opacity="0.6"/>
+        <circle cx="255" cy="140" r="10" fill="url(#glow)"/>
+        <rect x="345" y="85" width="10" height="110" fill="#0D0B16"/>
+        <rect x="345" y="95" width="10" height="10" fill="url(#glow)"/>
+        <rect x="345" y="120" width="10" height="10" fill="url(#glow)" opacity="0.6"/>
+        <rect x="345" y="145" width="10" height="10" fill="url(#glow)" opacity="0.3"/>
+        <rect x="10" y="95" width="20" height="30" rx="3" fill="url(#glow)"/>
+        <rect x="0" y="230" width="420" height="6" fill="url(#glow)" opacity="0.5"/>
+        <rect x="0" y="245" width="420" height="2" fill="url(#glow)" opacity="0.25"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="spec-strip" onclick="scrollToSeries()" style="cursor:pointer;" title="Перейти к выбору серии">
+    <div class="tick hi"></div><div class="tick mid"></div><div class="tick"></div><div class="tick hi"></div>
+    <div class="tick"></div><div class="tick mid"></div><div class="tick"></div><div class="tick hi"></div>
+    <div class="tick mid"></div><div class="tick"></div><div class="tick hi"></div><div class="tick"></div>
+    <div class="lbl" data-i18n="strip_label">ВЫБЕРИТЕ СЕРИЮ →</div>
+  </div>
+
+  <div class="series-grid" id="seriesGrid"></div>
+
+  <div class="custom-block">
+    <h2 data-i18n="custom_heading">Не нашли то, что нужно?</h2>
+    <p class="hint" data-i18n="custom_hint">Опишите бюджет, задачи и пожелания по комплектующим — подберём конфигурацию индивидуально.</p>
+    <textarea class="customReq" id="customReq" data-i18n-ph="custom_placeholder" placeholder="Например: бюджет 150 000 ₽, нужен ПК для игр в 1440p..."></textarea>
+    <button class="btn-primary" data-i18n="custom_btn" onclick="openCustomModal()">Отправить заявку</button>
+  </div>
+</main>
+
+<!-- ============ SERIES PAGE TEMPLATE ============ -->
+<main id="page-series" class="section hidden">
+  <div class="page-series">
+    <button class="back-btn" onclick="goHome()"><span id="backArrow">←</span> <span data-i18n="back_btn">Все серии</span></button>
+    <div class="series-header">
+      <div class="series-header-left">
+        <svg viewBox="0 0 80 80" id="seriesIcon">
+          <rect x="8" y="24" width="64" height="34" rx="6" fill="#221A3D" stroke="#8B5CF6" stroke-width="1.5"/>
+          <circle cx="30" cy="41" r="12" fill="none" stroke="#C026D3" stroke-width="2.5"/>
+          <circle cx="30" cy="41" r="4" fill="#C026D3"/>
+          <circle cx="54" cy="41" r="12" fill="none" stroke="#C026D3" stroke-width="2.5"/>
+          <circle cx="54" cy="41" r="4" fill="#C026D3"/>
+        </svg>
+        <h2 id="series-title">RTX xx</h2>
+      </div>
+      <div class="badge" id="series-badge">3 конфигурации</div>
+    </div>
+    <div class="build-grid" id="build-grid"></div>
+
+    <div class="custom-block">
+      <h2 data-i18n="custom2_heading">Хотите свою конфигурацию на этой серии?</h2>
+      <p class="hint" data-i18n="custom2_hint">Укажите модель видеокарты, бюджет и задачи — предложим оптимальный вариант.</p>
+      <textarea class="customReq" id="customReq2" data-i18n-ph="custom2_placeholder" placeholder="Например: RTX 3070, бюджет 100 000 ₽..."></textarea>
+      <button class="btn-primary" data-i18n="custom_btn" onclick="openCustomModal()">Отправить заявку</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div data-i18n="footer_left">© 2026 RIGLINE — сборка ПК на заказ</div>
+  <div data-i18n="footer_right">Telegram · WhatsApp — кнопка «Своя сборка»</div>
+</footer>
+
+<!-- ============ CONTACT MODAL ============ -->
+<div class="overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3 data-i18n="modal_title">Заявка готова к отправке</h3>
+    <p class="sub" data-i18n="modal_sub">Выберите удобный мессенджер — менеджер ответит и обсудит детали сборки.</p>
+    <div class="contact-blocks">
+      <div class="contact-card">
+        <div class="contact-icon tg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21.5 3.5L2.5 11l6 2.2m13-9.7L16.8 20.5l-6.3-7.3m11-9.7L10.5 13.2" stroke="#3FBAC7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="contact-name">Telegram</div>
+        <div class="contact-desc" data-i18n="tg_desc">Быстрый ответ, можно скинуть скрины и референсы прямо в чат.</div>
+        <a class="contact-go tg" data-i18n="tg_btn" href="https://t.me/NothingNot0" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M17.6 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.6-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" fill="#4CC97F"/>
+            <path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z" stroke="#4CC97F" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="contact-name">WhatsApp</div>
+        <div class="contact-desc" data-i18n="wa_desc">Звонок или переписка, если удобнее вести диалог без Telegram.</div>
+        <a class="contact-go wa" data-i18n="wa_btn" href="https://wa.me/4915224134449" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== i18n ===================== */
+const I18N = {
+ru:{nav_custom:"Своя сборка",hero_eyebrow:"GEFORCE RTX · 20 — 50 СЕРИЯ",hero_title_pre:"Сборки на ",hero_title_hi:"любой",hero_title_post:" серии видеокарт",hero_sub:"От RTX 2060 до RTX 5090. Выберите поколение — покажем три готовые конфигурации, или опишите свою задачу, и мы соберём ПК под неё.",strip_label:"ВЫБЕРИТЕ СЕРИЮ →",s20_desc:"Turing. Бюджетный вход в игры с трассировкой лучей.",s30_desc:"Ampere. Лучшее сочетание цены и мощности.",s40_desc:"Ada Lovelace. DLSS 3 и запас на будущее.",s50_desc:"Blackwell. Топовая мощность без компромиссов.",cta_view:"СМОТРЕТЬ 3 СБОРКИ",custom_heading:"Не нашли то, что нужно?",custom_hint:"Опишите бюджет, задачи (игры, монтаж, нейросети) и пожелания по комплектующим — подберём конфигурацию индивидуально.",custom_placeholder:"Например: бюджет 150 000 ₽, нужен ПК для игр в 1440p и стриминга...",custom_btn:"Отправить заявку",back_btn:"Все серии",badge_suffix:" конфигурации",tier_start:"Старт",tier_balance:"Баланс",tier_top:"Топ",lbl_gpu:"Видеокарта",lbl_cpu:"Процессор",lbl_ram:"Память",lbl_ssd:"Накопитель",lbl_psu:"Блок питания",order_btn:"Заказать",custom2_heading:"Хотите свою конфигурацию на этой серии?",custom2_hint:"Укажите модель видеокарты, бюджет и задачи — предложим оптимальный вариант.",custom2_placeholder:"Например: RTX 3070, бюджет 100 000 ₽, нужен ПК для стриминга...",footer_left:"© 2026 RIGLINE — сборка ПК на заказ",footer_right:"Telegram · WhatsApp — кнопка «Своя сборка»",modal_title:"Заявка готова к отправке",modal_sub:"Выберите удобный мессенджер — менеджер ответит и обсудит детали сборки.",tg_desc:"Быстрый ответ, можно скинуть скрины и референсы прямо в чат.",tg_btn:"Написать в Telegram",wa_desc:"Звонок или переписка, если удобнее вести диалог без Telegram.",wa_btn:"Написать в WhatsApp",rtx:"RTX",dir:"ltr",
+agreement_title:"Пользовательское соглашение",
+agreement_body:"<p>Все компьютеры собираются из <strong>б/у комплектующих</strong> (бывших в употреблении).</p><p>На готовые сборки <strong>гарантия не предоставляется</strong>.</p><p>Каждый компонент проходит <strong>тщательную диагностику, чистку и обслуживание</strong> перед продажей для максимального срока службы.</p><p>Продолжая использовать сайт, вы подтверждаете согласие с данными условиями.</p>",
+agreement_checkbox:"Я прочитал(а) и полностью согласен(на) с условиями",
+agreement_btn:"Принять и продолжить"},
+en:{nav_custom:"Custom build",hero_eyebrow:"GEFORCE RTX · 20 — 50 SERIES",hero_title_pre:"Builds on ",hero_title_hi:"any",hero_title_post:" GPU series",hero_sub:"From RTX 2060 to RTX 5090. Pick a generation — we'll show three ready builds, or describe your needs and we'll design one for you.",strip_label:"CHOOSE A SERIES →",s20_desc:"Turing. An affordable start into ray-traced gaming.",s30_desc:"Ampere. The best balance of price and power.",s40_desc:"Ada Lovelace. DLSS 3 and headroom for the future.",s50_desc:"Blackwell. Top-tier power, no compromises.",cta_view:"VIEW 3 BUILDS",custom_heading:"Didn't find what you need?",custom_hint:"Describe your budget, tasks (gaming, editing, AI) and part preferences — we'll tailor a build for you.",custom_placeholder:"E.g.: budget $1,600, need a PC for 1440p gaming and streaming...",custom_btn:"Send request",back_btn:"All series",badge_suffix:" builds",tier_start:"Starter",tier_balance:"Balanced",tier_top:"Top",lbl_gpu:"Graphics card",lbl_cpu:"Processor",lbl_ram:"Memory",lbl_ssd:"Storage",lbl_psu:"Power supply",order_btn:"Order",custom2_heading:"Want a custom build on this series?",custom2_hint:"Tell us the GPU model, budget and tasks — we'll suggest the best option.",custom2_placeholder:"E.g.: RTX 3070, budget $1,100, need a PC for streaming...",footer_left:"© 2026 RIGLINE — custom-built PCs",footer_right:"Telegram · WhatsApp — via the “Custom build” button",modal_title:"Your request is ready to send",modal_sub:"Choose a messenger — a manager will reply and discuss the build details.",tg_desc:"Fast replies — you can send screenshots and references straight in chat.",tg_btn:"Message on Telegram",wa_desc:"Call or chat if you'd rather talk without Telegram.",wa_btn:"Message on WhatsApp",rtx:"RTX",dir:"ltr",
+agreement_title:"Terms of Use",
+agreement_body:"<p>The computers listed on this site are built from used (second-hand) components.</p><p>Completed builds are sold without a warranty.</p><p>Before sale, every component is thoroughly tested, cleaned and serviced to ensure the longest possible lifespan for the build.</p><p>By continuing to use this site, you confirm that you have read and agree to these terms.</p>",
+agreement_checkbox:"I have read and agree to the terms",
+agreement_btn:"Continue"},
+es:{nav_custom:"PC a medida",hero_eyebrow:"GEFORCE RTX · SERIE 20 — 50",hero_title_pre:"Equipos con ",hero_title_hi:"cualquier",hero_title_post:" serie de GPU",hero_sub:"De la RTX 2060 a la RTX 5090. Elige una generación y te mostramos tres configuraciones listas, o cuéntanos qué necesitas y la diseñamos para ti.",strip_label:"ELIGE UNA SERIE →",s20_desc:"Turing. Entrada asequible al ray tracing.",s30_desc:"Ampere. El mejor equilibrio entre precio y potencia.",s40_desc:"Ada Lovelace. DLSS 3 y margen para el futuro.",s50_desc:"Blackwell. Máxima potencia sin concesiones.",cta_view:"VER 3 EQUIPOS",custom_heading:"¿No encontraste lo que buscabas?",custom_hint:"Cuéntanos tu presupuesto, uso (juegos, edición, IA) y preferencias de componentes — armamos una configuración a medida.",custom_placeholder:"Ej.: presupuesto 1.500 €, PC para juegos en 1440p y streaming...",custom_btn:"Enviar solicitud",back_btn:"Todas las series",badge_suffix:" equipos",tier_start:"Inicial",tier_balance:"Equilibrado",tier_top:"Tope",lbl_gpu:"Tarjeta gráfica",lbl_cpu:"Procesador",lbl_ram:"Memoria",lbl_ssd:"Almacenamiento",lbl_psu:"Fuente de poder",order_btn:"Pedir",custom2_heading:"¿Quieres una configuración propia en esta serie?",custom2_hint:"Indícanos el modelo de GPU, presupuesto y uso — te proponemos la mejor opción.",custom2_placeholder:"Ej.: RTX 3070, presupuesto 1.100 €, PC para streaming...",footer_left:"© 2026 RIGLINE — PCs a medida",footer_right:"Telegram · WhatsApp — botón «PC a medida»",modal_title:"Tu solicitud está lista para enviarse",modal_sub:"Elige un mensajero — un asesor te responderá para hablar los detalles.",tg_desc:"Respuesta rápida, puedes enviar capturas y referencias en el chat.",tg_btn:"Escribir por Telegram",wa_desc:"Llamada o chat si prefieres hablar sin Telegram.",wa_btn:"Escribir por WhatsApp",rtx:"RTX",dir:"ltr",
+agreement_title:"Términos de uso",
+agreement_body:"<p>Los equipos que se muestran en este sitio se ensamblan con componentes usados (de segunda mano).</p><p>Las configuraciones terminadas se venden sin garantía.</p><p>Antes de la venta, cada componente se somete a pruebas, limpieza y mantenimiento exhaustivos para asegurar la mayor vida útil posible.</p><p>Si continúas usando este sitio, confirmas que has leído y aceptas estos términos.</p>",
+agreement_checkbox:"He leído y acepto los términos",
+agreement_btn:"Continuar"},
+de:{nav_custom:"Individuelle PC",hero_eyebrow:"GEFORCE RTX · SERIE 20 — 50",hero_title_pre:"PCs mit ",hero_title_hi:"jeder",hero_title_post:" GPU-Serie",hero_sub:"Von RTX 2060 bis RTX 5090. Wähle eine Generation — wir zeigen drei fertige Konfigurationen, oder beschreibe deinen Bedarf und wir stellen einen PC zusammen.",strip_label:"SERIE WÄHLEN →",s20_desc:"Turing. Günstiger Einstieg ins Ray Tracing.",s30_desc:"Ampere. Das beste Verhältnis aus Preis und Leistung.",s40_desc:"Ada Lovelace. DLSS 3 und Reserven für die Zukunft.",s50_desc:"Blackwell. Spitzenleistung ohne Kompromisse.",cta_view:"3 KONFIGURATIONEN ANSEHEN",custom_heading:"Nicht das Richtige gefunden?",custom_hint:"Beschreibe Budget, Einsatzzweck (Gaming, Schnitt, KI) und Wünsche zu Komponenten — wir stellen den PC individuell zusammen.",custom_placeholder:"Z. B.: Budget 1.500 €, PC für 1440p-Gaming und Streaming...",custom_btn:"Anfrage senden",back_btn:"Alle Serien",badge_suffix:" Konfigurationen",tier_start:"Einstieg",tier_balance:"Balance",tier_top:"Top",lbl_gpu:"Grafikkarte",lbl_cpu:"Prozessor",lbl_ram:"Arbeitsspeicher",lbl_ssd:"Speicher",lbl_psu:"Netzteil",order_btn:"Bestellen",custom2_heading:"Eigene Konfiguration in dieser Serie?",custom2_hint:"Nenne GPU-Modell, Budget und Einsatzzweck — wir schlagen die beste Option vor.",custom2_placeholder:"Z. B.: RTX 3070, Budget 1.100 €, PC zum Streamen...",footer_left:"© 2026 RIGLINE — PCs nach Maß",footer_right:"Telegram · WhatsApp — über den Button „Individuelle PC“",modal_title:"Deine Anfrage ist bereit zum Senden",modal_sub:"Wähle einen Messenger — ein Berater antwortet und bespricht Details.",tg_desc:"Schnelle Antwort, du kannst Screenshots direkt im Chat teilen.",tg_btn:"Auf Telegram schreiben",wa_desc:"Anruf oder Chat, wenn dir das lieber ist als Telegram.",wa_btn:"Auf WhatsApp schreiben",rtx:"RTX",dir:"ltr",
+agreement_title:"Nutzungsbedingungen",
+agreement_body:"<p>Die auf dieser Website angebotenen PCs werden aus gebrauchten Komponenten zusammengebaut.</p><p>Für fertige Systeme wird keine Garantie gewährt.</p><p>Vor dem Verkauf wird jede Komponente gründlich getestet, gereinigt und gewartet, um eine möglichst lange Lebensdauer sicherzustellen.</p><p>Durch die weitere Nutzung dieser Website bestätigen Sie, dass Sie diese Bedingungen gelesen haben und ihnen zustimmen.</p>",
+agreement_checkbox:"Ich habe die Bedingungen gelesen und stimme zu",
+agreement_btn:"Weiter"},
+fr:{nav_custom:"PC sur mesure",hero_eyebrow:"GEFORCE RTX · SÉRIE 20 — 50",hero_title_pre:"Configs sur ",hero_title_hi:"toutes",hero_title_post:" les séries GPU",hero_sub:"De la RTX 2060 à la RTX 5090. Choisissez une génération — nous montrons trois configurations prêtes, ou décrivez vos besoins et on la conçoit pour vous.",strip_label:"CHOISIR UNE SÉRIE →",s20_desc:"Turing. Une entrée abordable dans le ray tracing.",s30_desc:"Ampere. Le meilleur équilibre prix/puissance.",s40_desc:"Ada Lovelace. DLSS 3 et de la marge pour l'avenir.",s50_desc:"Blackwell. Puissance maximale, sans compromis.",cta_view:"VOIR LES 3 CONFIGS",custom_heading:"Vous n'avez pas trouvé votre bonheur ?",custom_hint:"Décrivez votre budget, usage (jeu, montage, IA) et préférences de composants — on adapte la config.",custom_placeholder:"Ex. : budget 1 500 €, PC pour jouer en 1440p et streamer...",custom_btn:"Envoyer la demande",back_btn:"Toutes les séries",badge_suffix:" configs",tier_start:"Entrée",tier_balance:"Équilibre",tier_top:"Top",lbl_gpu:"Carte graphique",lbl_cpu:"Processeur",lbl_ram:"Mémoire",lbl_ssd:"Stockage",lbl_psu:"Alimentation",order_btn:"Commander",custom2_heading:"Une config sur mesure dans cette série ?",custom2_hint:"Indiquez le modèle de GPU, le budget et l'usage — on propose la meilleure option.",custom2_placeholder:"Ex. : RTX 3070, budget 1 100 €, PC pour streamer...",footer_left:"© 2026 RIGLINE — PC sur mesure",footer_right:"Telegram · WhatsApp — via le bouton « PC sur mesure »",modal_title:"Votre demande est prête à être envoyée",modal_sub:"Choisissez une messagerie — un conseiller vous répondra pour les détails.",tg_desc:"Réponse rapide, vous pouvez envoyer captures et références dans le chat.",tg_btn:"Écrire sur Telegram",wa_desc:"Appel ou chat si vous préférez éviter Telegram.",wa_btn:"Écrire sur WhatsApp",rtx:"RTX",dir:"ltr",
+agreement_title:"Conditions d'utilisation",
+agreement_body:"<p>Les ordinateurs proposés sur ce site sont assemblés à partir de composants d'occasion.</p><p>Les configurations terminées sont vendues sans garantie.</p><p>Avant la vente, chaque composant est soigneusement testé, nettoyé et entretenu afin d'assurer la plus longue durée de vie possible.</p><p>En continuant à utiliser ce site, vous confirmez avoir lu et accepté ces conditions.</p>",
+agreement_checkbox:"J'ai lu et j'accepte les conditions",
+agreement_btn:"Continuer"},
+zh:{nav_custom:"定制主机",hero_eyebrow:"GEFORCE RTX · 20 — 50 系列",hero_title_pre:"覆盖",hero_title_hi:"全部",hero_title_post:"显卡系列的整机配置",hero_sub:"从 RTX 2060 到 RTX 5090，选择一代显卡即可查看三套现成配置；也可以直接描述你的需求，我们为你定制。",strip_label:"选择系列 →",s20_desc:"Turing 架构，光线追踪的入门之选。",s30_desc:"Ampere 架构，性价比最均衡的一代。",s40_desc:"Ada Lovelace 架构，DLSS 3 加持，性能留有余量。",s50_desc:"Blackwell 架构，顶级性能，毫不妥协。",cta_view:"查看 3 套配置",custom_heading:"没找到合适的配置？",custom_hint:"告诉我们预算、用途（游戏、剪辑、AI）以及配件偏好，我们为你单独定制。",custom_placeholder:"例如：预算 15000 元，需要一台 1440p 游戏兼直播的主机…",custom_btn:"提交需求",back_btn:"返回全部系列",badge_suffix:" 套配置",tier_start:"入门",tier_balance:"均衡",tier_top:"顶级",lbl_gpu:"显卡",lbl_cpu:"处理器",lbl_ram:"内存",lbl_ssd:"存储",lbl_psu:"电源",order_btn:"下单",custom2_heading:"想在这个系列上定制配置？",custom2_hint:"告诉我们显卡型号、预算和用途，我们给出最佳方案。",custom2_placeholder:"例如：RTX 3070，预算 11000 元，用于直播…",footer_left:"© 2026 RIGLINE — 定制整机",footer_right:"Telegram · WhatsApp — 点击「定制主机」按钮",modal_title:"你的需求已准备好发送",modal_sub:"选择一个联系方式，客服会回复并沟通配置细节。",tg_desc:"回复迅速，可直接在聊天中发送截图和参考资料。",tg_btn:"通过 Telegram 联系",wa_desc:"如果不方便用 Telegram，也可以电话或聊天沟通。",wa_btn:"通过 WhatsApp 联系",rtx:"RTX",dir:"ltr",
+agreement_title:"用户协议",
+agreement_body:"<p>本站展示的整机均使用二手（旧）配件组装而成。</p><p>组装完成的整机不提供质保。</p><p>销售前，每个配件都会经过严格的检测、清洁与保养，以尽可能延长整机的使用寿命。</p><p>继续使用本网站即表示您已阅读并同意以上条款。</p>",
+agreement_checkbox:"我已阅读并同意以上条款",
+agreement_btn:"继续"},
+ar:{nav_custom:"تجميعة مخصصة",hero_eyebrow:"GEFORCE RTX · سلسلة 20 — 50",hero_title_pre:"تجميعات بأي ",hero_title_hi:"سلسلة",hero_title_post:" كرت شاشة",hero_sub:"من RTX 2060 حتى RTX 5090. اختر الجيل وسنعرض لك ثلاث تجميعات جاهزة، أو اكتب احتياجك وسنجهّز جهازًا يناسبك.",strip_label:"اختر السلسلة ←",s20_desc:"Turing — بداية اقتصادية لتقنية تتبع الأشعة.",s30_desc:"Ampere — أفضل توازن بين السعر والأداء.",s40_desc:"Ada Lovelace — دعم DLSS 3 ومساحة للمستقبل.",s50_desc:"Blackwell — أقصى أداء بلا تنازلات.",cta_view:"عرض 3 تجميعات",custom_heading:"لم تجد ما يناسبك؟",custom_hint:"اذكر الميزانية والاستخدام (ألعاب، مونتاج، ذكاء اصطناعي) وتفضيلات القطع، وسنجهّز تجميعة خاصة بك.",custom_placeholder:"مثال: ميزانية 1500 يورو، جهاز للألعاب بدقة 1440p والبث...",custom_btn:"إرسال الطلب",back_btn:"كل السلاسل",badge_suffix:" تجميعات",tier_start:"بداية",tier_balance:"متوازن",tier_top:"الأعلى",lbl_gpu:"كرت الشاشة",lbl_cpu:"المعالج",lbl_ram:"الذاكرة",lbl_ssd:"التخزين",lbl_psu:"مزود الطاقة",order_btn:"اطلب الآن",custom2_heading:"تريد تجميعة خاصة من هذه السلسلة؟",custom2_hint:"اذكر موديل الكرت والميزانية والاستخدام وسنقترح الأنسب.",custom2_placeholder:"مثال: RTX 3070، ميزانية 1100 يورو، جهاز للبث...",footer_left:"© 2026 RIGLINE — تجميعات حسب الطلب",footer_right:"Telegram · WhatsApp — عبر زر «تجميعة مخصصة»",modal_title:"طلبك جاهز للإرسال",modal_sub:"اختر وسيلة التواصل المناسبة، وسيرد عليك أحد المختصين لمناقشة التفاصيل.",tg_desc:"رد سريع، ويمكنك إرسال لقطات الشاشة والمراجع مباشرة في المحادثة.",tg_btn:"راسلنا على Telegram",wa_desc:"مكالمة أو محادثة إذا كان ذلك أنسب لك من Telegram.",wa_btn:"راسلنا على WhatsApp",rtx:"RTX",dir:"rtl",
+agreement_title:"شروط الاستخدام",
+agreement_body:"<p>أجهزة الكمبيوتر المعروضة في هذا الموقع يتم تجميعها من قطع مستعملة.</p><p>لا يتوفر ضمان على التجميعات النهائية.</p><p>قبل البيع، يخضع كل مكوّن لفحص وتنظيف وصيانة دقيقة لضمان أطول عمر تشغيلي ممكن.</p><p>باستمرارك في استخدام هذا الموقع، فإنك تؤكد أنك قرأت هذه الشروط وتوافق عليها.</p>",
+agreement_checkbox:"لقد قرأت هذه الشروط وأوافق عليها",
+agreement_btn:"متابعة"},
+pt:{nav_custom:"PC sob medida",hero_eyebrow:"GEFORCE RTX · SÉRIE 20 — 50",hero_title_pre:"Configurações com ",hero_title_hi:"qualquer",hero_title_post:" série de GPU",hero_sub:"Da RTX 2060 à RTX 5090. Escolha uma geração — mostramos três configurações prontas, ou descreva sua necessidade e montamos para você.",strip_label:"ESCOLHA UMA SÉRIE →",s20_desc:"Turing. Entrada acessível ao ray tracing.",s30_desc:"Ampere. O melhor equilíbrio entre preço e desempenho.",s40_desc:"Ada Lovelace. DLSS 3 e fôlego para o futuro.",s50_desc:"Blackwell. Desempenho máximo, sem concessões.",cta_view:"VER 3 CONFIGURAÇÕES",custom_heading:"Não encontrou o que precisa?",custom_hint:"Descreva orçamento, uso (jogos, edição, IA) e preferências de peças — montamos sob medida.",custom_placeholder:"Ex.: orçamento R$ 8.000, PC para jogos em 1440p e streaming...",custom_btn:"Enviar pedido",back_btn:"Todas as séries",badge_suffix:" configurações",tier_start:"Inicial",tier_balance:"Equilíbrio",tier_top:"Topo",lbl_gpu:"Placa de vídeo",lbl_cpu:"Processador",lbl_ram:"Memória",lbl_ssd:"Armazenamento",lbl_psu:"Fonte",order_btn:"Pedir",custom2_heading:"Quer uma configuração própria nesta série?",custom2_hint:"Informe o modelo da GPU, orçamento e uso — sugerimos a melhor opção.",custom2_placeholder:"Ex.: RTX 3070, orçamento R$ 6.000, PC para streaming...",footer_left:"© 2026 RIGLINE — PCs sob medida",footer_right:"Telegram · WhatsApp — pelo botão «PC sob medida»",modal_title:"Seu pedido está pronto para enviar",modal_sub:"Escolha um mensageiro — um atendente vai responder e falar sobre os detalhes.",tg_desc:"Resposta rápida, dá pra mandar prints e referências direto no chat.",tg_btn:"Falar no Telegram",wa_desc:"Ligação ou chat, se preferir não usar o Telegram.",wa_btn:"Falar no WhatsApp",rtx:"RTX",dir:"ltr",
+agreement_title:"Termos de uso",
+agreement_body:"<p>Os computadores apresentados neste site são montados com componentes usados (de segunda mão).</p><p>As configurações prontas são vendidas sem garantia.</p><p>Antes da venda, cada componente passa por testes, limpeza e manutenção rigorosos para garantir a maior vida útil possível.</p><p>Ao continuar usando este site, você confirma que leu e concorda com estes termos.</p>",
+agreement_checkbox:"Li e concordo com os termos",
+agreement_btn:"Continuar"}
+};
+
+let currentLang = 'ru';
+let currentSeriesKey = null;
+
+// Базовые цены в EUR
+const SERIES_DATA = {
+  '20': {
+    builds:[
+      {tierKey:'tier_start', name:'2060', gpu:'RTX 2060 6GB', cpu:'Ryzen 5 3600', ram:'16 GB DDR4', ssd:'512 GB NVMe', psu:'550W 80+ Bronze', priceEUR:350},
+      {tierKey:'tier_balance', name:'2070 Super', gpu:'RTX 2070 Super 8GB', cpu:'Ryzen 5 5600', ram:'16 GB DDR4', ssd:'1 TB NVMe', psu:'650W 80+ Bronze', priceEUR:480},
+      {tierKey:'tier_top', name:'2080 Ti', gpu:'RTX 2080 Ti 11GB', cpu:'Ryzen 7 5800X', ram:'32 GB DDR4', ssd:'1 TB NVMe', psu:'750W 80+ Gold', priceEUR:650},
+    ]
+  },
+  '30': {
+    builds:[
+      {tierKey:'tier_start', name:'3060', gpu:'RTX 3060 12GB', cpu:'Ryzen 5 5600', ram:'16 GB DDR4', ssd:'512 GB NVMe', psu:'600W 80+ Bronze', priceEUR:450},
+      {tierKey:'tier_balance', name:'3070 Ti', gpu:'RTX 3070 Ti 8GB', cpu:'Ryzen 7 5700X', ram:'32 GB DDR4', ssd:'1 TB NVMe', psu:'700W 80+ Gold', priceEUR:620},
+      {tierKey:'tier_top', name:'3090', gpu:'RTX 3090 24GB', cpu:'Ryzen 9 5900X', ram:'32 GB DDR4', ssd:'2 TB NVMe', psu:'850W 80+ Gold', priceEUR:950},
+    ]
+  },
+  '40': {
+    builds:[
+      {tierKey:'tier_start', name:'4060', gpu:'RTX 4060 8GB', cpu:'Ryzen 5 7600', ram:'16 GB DDR5', ssd:'512 GB NVMe', psu:'600W 80+ Gold', priceEUR:530},
+      {tierKey:'tier_balance', name:'4070 Super', gpu:'RTX 4070 Super 12GB', cpu:'Ryzen 7 7700X', ram:'32 GB DDR5', ssd:'1 TB NVMe', psu:'750W 80+ Gold', priceEUR:780},
+      {tierKey:'tier_top', name:'4090', gpu:'RTX 4090 24GB', cpu:'Ryzen 9 7950X', ram:'64 GB DDR5', ssd:'2 TB NVMe', psu:'1000W 80+ Platinum', priceEUR:1450},
+    ]
+  },
+  '50': {
+    builds:[
+      {tierKey:'tier_start', name:'5070', gpu:'RTX 5070 12GB', cpu:'Ryzen 7 9700X', ram:'32 GB DDR5', ssd:'1 TB NVMe', psu:'750W 80+ Gold', priceEUR:900},
+      {tierKey:'tier_balance', name:'5080', gpu:'RTX 5080 16GB', cpu:'Ryzen 9 9900X', ram:'32 GB DDR5', ssd:'2 TB NVMe', psu:'850W 80+ Gold', priceEUR:1250},
+      {tierKey:'tier_top', name:'5090', gpu:'RTX 5090 32GB', cpu:'Ryzen 9 9950X', ram:'64 GB DDR5', ssd:'2 TB NVMe', psu:'1200W 80+ Platinum', priceEUR:1900},
+    ]
+  }
+};
+
+// Курсы валют и форматирование
+const CURRENCY = {
+  ru: {rate: 110, symbol: '₽', format: (v) => v.toLocaleString('ru-RU')},
+  en: {rate: 1.08, symbol: '$', format: (v) => v.toLocaleString('en-US')},
+  es: {rate: 1, symbol: '€', format: (v) => v.toLocaleString('es-ES')},
+  de: {rate: 1, symbol: '€', format: (v) => v.toLocaleString('de-DE')},
+  fr: {rate: 1, symbol: '€', format: (v) => v.toLocaleString('fr-FR')},
+  pt: {rate: 6.2, symbol: 'R$', format: (v) => v.toLocaleString('pt-BR')},
+  zh: {rate: 7.8, symbol: '¥', format: (v) => v.toLocaleString('zh-CN')},
+  ar: {rate: 1, symbol: '€', format: (v) => v.toLocaleString('ar-SA')}
+};
+
+function formatPrice(priceEUR, lang) {
+  const curr = CURRENCY[lang] || CURRENCY.en;
+  const converted = Math.round(priceEUR * curr.rate);
+  return {value: curr.format(converted), symbol: curr.symbol};
+}
+
+function gpuArt(id){
+  return `<svg class="gpu-art" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="14" width="188" height="42" rx="6" fill="var(--panel-hi)" stroke="var(--accent)" stroke-width="1.2"/>
+    <circle cx="42" cy="35" r="15" fill="none" stroke="var(--accent-2)" stroke-width="2"/>
+    <circle cx="42" cy="35" r="4" fill="var(--accent-2)"/>
+    <circle cx="90" cy="35" r="15" fill="none" stroke="var(--accent-2)" stroke-width="2"/>
+    <circle cx="90" cy="35" r="4" fill="var(--accent-2)"/>
+    <rect x="176" y="18" width="6" height="34" fill="var(--bg)"/>
+    <rect x="176" y="24" width="6" height="6" fill="var(--accent)"/>
+    <rect x="176" y="36" width="6" height="6" fill="var(--accent)" opacity="0.6"/>
+    <rect x="0" y="60" width="200" height="3" fill="var(--accent)" opacity="0.4"/>
+  </svg>`;
+}
+
+function renderSeriesGrid(){
+  const t = I18N[currentLang];
+  const grid = document.getElementById('seriesGrid');
+  const items = [
+    {key:'20', desc:t.s20_desc},
+    {key:'30', desc:t.s30_desc},
+    {key:'40', desc:t.s40_desc},
+    {key:'50', desc:t.s50_desc},
+  ];
+  grid.innerHTML = items.map(it => `
+    <button class="series-card" onclick="goSeries('${it.key}')">
+      ${gpuArt(it.key)}
+      <div class="series-num">${t.rtx} ${it.key}<small>xx</small></div>
+      <div class="series-desc">${it.desc}</div>
+      <div class="series-cta">${t.cta_view} <span class="arrow">→</span></div>
+    </button>
+  `).join('');
+}
+
+function applyI18n(){
+  const t = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = t.dir;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(t[k] !== undefined) el.textContent = t[k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    if(t[k] !== undefined) el.placeholder = t[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-html');
+    if(t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.getElementById('backArrow').textContent = t.dir === 'rtl' ? '→' : '←';
+  renderSeriesGrid();
+  if(currentSeriesKey) renderSeriesPage(currentSeriesKey);
+}
+
+function setLang(lang){
+  if(!I18N[lang]) return;
+  currentLang = lang;
+  document.getElementById('langSelect').value = lang;
+  applyI18n();
+}
+
+/* ---------- agreement gate ---------- */
+function onAgreeToggle(){
+  document.getElementById('agreeBtn').disabled = !document.getElementById('agreeCheckbox').checked;
+}
+function acceptAgreement(){
+  document.getElementById('agreementOverlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+/* ---------- theme ---------- */
+function toggleTheme(){
+  document.body.classList.toggle('theme-light');
+  const light = document.body.classList.contains('theme-light');
+  document.getElementById('themeIcon').innerHTML = light
+    ? '<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-linecap="round"/>'
+    : '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
+  localStorage.setItem('rigline-theme', light ? 'light' : 'dark');
+}
+
+/* ---------- routing ---------- */
+function goHome(){
+  currentSeriesKey = null;
+  document.getElementById('page-home').classList.remove('hidden');
+  document.getElementById('page-series').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  history.replaceState(null,'','#home');
+}
+
+function renderSeriesPage(key){
+  const t = I18N[currentLang];
+  const data = SERIES_DATA[key];
+  if(!data) return;
+  document.getElementById('series-title').textContent = t.rtx + ' ' + key + 'xx';
+  document.getElementById('series-badge').textContent = data.builds.length + t.badge_suffix;
+
+  const grid = document.getElementById('build-grid');
+  grid.innerHTML = data.builds.map(b => {
+    const price = formatPrice(b.priceEUR, currentLang);
+    return `
+    <div class="build-card">
+      ${gpuArt(key).replace('gpu-art','gpu-art gpu-art-sm')}
+      <div class="tier">${t[b.tierKey]}</div>
+      <div class="build-name">${t.rtx} ${b.name}</div>
+      <div class="spec-row"><span class="k">${t.lbl_gpu}</span><span class="v">${b.gpu}</span></div>
+      <div class="spec-row"><span class="k">${t.lbl_cpu}</span><span class="v">${b.cpu}</span></div>
+      <div class="spec-row"><span class="k">${t.lbl_ram}</span><span class="v">${b.ram}</span></div>
+      <div class="spec-row"><span class="k">${t.lbl_ssd}</span><span class="v">${b.ssd}</span></div>
+      <div class="spec-row"><span class="k">${t.lbl_psu}</span><span class="v">${b.psu}</span></div>
+      <div class="price-row">
+        <div class="price">${price.value} <small>${price.symbol}</small></div>
+        <button class="order-btn" onclick="openCustomModal()">${t.order_btn}</button>
+      </div>
+    </div>
+  `;
+  }).join('');
+}
+
+function goSeries(key){
+  if(!SERIES_DATA[key]) return;
+  currentSeriesKey = key;
+  renderSeriesPage(key);
+  document.getElementById('page-home').classList.add('hidden');
+  document.getElementById('page-series').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  history.replaceState(null,'','#rtx' + key);
+}
+
+function scrollToSeries(){
+  const seriesGrid = document.getElementById('seriesGrid');
+  if(seriesGrid){
+    seriesGrid.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function openCustomModal(){
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.add('hidden');
+}
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+/* ---------- init ---------- */
+(function init(){
+  const savedTheme = localStorage.getItem('rigline-theme');
+  if(savedTheme === 'light'){
+    document.body.classList.add('theme-light');
+    document.getElementById('themeIcon').innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-linecap="round"/>';
+  }
+  const browserLang = (navigator.language || 'ru').slice(0,2);
+  if(I18N[browserLang]) currentLang = browserLang;
+  document.getElementById('langSelect').value = currentLang;
+  applyI18n();
+
+  const hash = location.hash.replace('#','');
+  if(hash.startsWith('rtx')){
+    const key = hash.replace('rtx','');
+    if(SERIES_DATA[key]) goSeries(key);
+  }
+
+  document.getElementById('agreementOverlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+})();
+</script>
+</body>
+</html>
